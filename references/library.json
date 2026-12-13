@@ -1,0 +1,53 @@
+{
+ "version": "0.1",
+ "designation_types": [
+  "overall",
+  "visual",
+  "audio",
+  "narration",
+  "caption",
+  "editing",
+  "storytelling",
+  "hook",
+  "motion_graphics",
+  "cinematic"
+ ],
+ "references": [
+  {
+   "id": "ref01_main_promo",
+   "title": "Margin Hold - main promo",
+   "owner": "Coop (own content)",
+   "designations": [
+    "overall",
+    "storytelling",
+    "editing"
+   ],
+   "liked_moments": [],
+   "analysis": "references/analysis/ref01_main_promo/analysis.json"
+  },
+  {
+   "id": "ref02_naval",
+   "title": "Margin Hold - naval",
+   "owner": "Coop (own content)",
+   "designations": [
+    "cinematic",
+    "hook"
+   ],
+   "liked_moments": [],
+   "analysis": "references/analysis/ref02_naval/analysis.json"
+  },
+  {
+   "id": "ref03_town",
+   "title": "Margin Hold - town",
+   "owner": "Coop (own content)",
+   "designations": [
+    "storytelling",
+    "narration"
+   ],
+   "liked_moments": [],
+   "analysis": "references/analysis/ref03_town/analysis.json"
+  }
+ ],
+ "how_to_add": "ingest the file, run analyze, add an entry here with designations and liked_moments [{\"t\":12.3,\"aspect\":\"caption\",\"note\":\"...\"}]",
+ "note": "Designations are my first guesses from the analysis; Coop should correct them."
+}

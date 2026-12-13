@@ -1,0 +1,7 @@
+media/
+data/
+productions/*/work/
+*.mp4
+*.wav
+references/analysis/*/sheets/
+__pycache__/

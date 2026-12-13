@@ -1,0 +1,461 @@
+{
+ "version": "0.1",
+ "generated": "2026-12-13",
+ "status_legend": {
+  "deterministic": "real code runs and logs events/tool runs",
+  "manual (Claude session)": "done by Claude in this thread, not yet automated in the app",
+  "planned": "not implemented; nothing in the app represents this agent as working"
+ },
+ "agents": [
+  {
+   "id": "A01",
+   "name": "Executive Director",
+   "department": "Nexus Core",
+   "location": "Nexus Core Headquarters",
+   "phase2_priority": true,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A02",
+   "name": "Creative Director",
+   "department": "Nexus Core",
+   "location": "Creative Tower",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A03",
+   "name": "Production Manager",
+   "department": "Nexus Core",
+   "location": "Operations Center",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A04",
+   "name": "Audience Researcher",
+   "department": "Creative",
+   "location": "Audience Intelligence Center",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A05",
+   "name": "Hook Specialist",
+   "department": "Creative",
+   "location": "Hook Laboratory",
+   "phase2_priority": true,
+   "status": "manual (Claude session)",
+   "implemented_by": "productions/test_001/timeline.json",
+   "notes": "hook/script written by Claude in-session; no model call from the app yet"
+  },
+  {
+   "id": "A06",
+   "name": "Scriptwriter",
+   "department": "Creative",
+   "location": "Script Studio",
+   "phase2_priority": true,
+   "status": "manual (Claude session)",
+   "implemented_by": "productions/test_001/timeline.json",
+   "notes": "same as above"
+  },
+  {
+   "id": "A07",
+   "name": "Storyboard Architect",
+   "department": "Creative",
+   "location": "Story Room",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A08",
+   "name": "Retention Specialist",
+   "department": "Creative",
+   "location": "Retention Laboratory",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A09",
+   "name": "Product Specialist",
+   "department": "Creative",
+   "location": "Product Intelligence Center",
+   "phase2_priority": true,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A10",
+   "name": "Ingest Wrangler",
+   "department": "Footage Harbor",
+   "location": "Footage Dock",
+   "phase2_priority": false,
+   "status": "deterministic",
+   "implemented_by": "mp.ingest",
+   "notes": "copy-on-ingest, sha256, ffprobe metadata"
+  },
+  {
+   "id": "A11",
+   "name": "Scene Scout",
+   "department": "Footage Harbor",
+   "location": "Shot Library",
+   "phase2_priority": true,
+   "status": "deterministic",
+   "implemented_by": "mp.analyze.scenes",
+   "notes": "ffmpeg scdet cut detection"
+  },
+  {
+   "id": "A12",
+   "name": "Virtual Cinematographer",
+   "department": "Footage Harbor",
+   "location": "Camera Studio",
+   "phase2_priority": true,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A13",
+   "name": "Visual Intelligence Agent",
+   "department": "Footage Harbor",
+   "location": "Vision Laboratory",
+   "phase2_priority": false,
+   "status": "deterministic",
+   "implemented_by": "mp.analyze",
+   "notes": "picture stats, contact sheets"
+  },
+  {
+   "id": "A14",
+   "name": "Capture Engineer",
+   "department": "Footage Harbor",
+   "location": "Recording Center",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A15",
+   "name": "Transcriber",
+   "department": "Footage Harbor",
+   "location": "Transcript Laboratory",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A16",
+   "name": "Lead Video Editor",
+   "department": "Editing",
+   "location": "Main Editing Studio",
+   "phase2_priority": true,
+   "status": "deterministic",
+   "implemented_by": "mp.render",
+   "notes": "clip conform + finishing pass"
+  },
+  {
+   "id": "A17",
+   "name": "Pacing Editor",
+   "department": "Editing",
+   "location": "Rhythm Studio",
+   "phase2_priority": false,
+   "status": "deterministic",
+   "implemented_by": "mp.render (assembly)",
+   "notes": "cuts, dissolves, white flash"
+  },
+  {
+   "id": "A18",
+   "name": "Vertical Format Specialist",
+   "department": "Editing",
+   "location": "Format Laboratory",
+   "phase2_priority": false,
+   "status": "deterministic",
+   "implemented_by": "mp.render._conform_clip",
+   "notes": "9:16 reframe, push-in, speed, freeze"
+  },
+  {
+   "id": "A19",
+   "name": "Colorist",
+   "department": "Editing",
+   "location": "Color Grading Studio",
+   "phase2_priority": false,
+   "status": "deterministic (basic)",
+   "implemented_by": "mp.render grade",
+   "notes": "eq contrast/saturation, end-card exposure"
+  },
+  {
+   "id": "A20",
+   "name": "Motion Graphics Designer",
+   "department": "Editing",
+   "location": "Motion Graphics Tower",
+   "phase2_priority": false,
+   "status": "deterministic",
+   "implemented_by": "mp.graphics",
+   "notes": "headline pill, LIVE badge, end title"
+  },
+  {
+   "id": "A21",
+   "name": "Caption Specialist",
+   "department": "Editing",
+   "location": "Caption Works",
+   "phase2_priority": true,
+   "status": "deterministic",
+   "implemented_by": "mp.captions",
+   "notes": "ASS karaoke white\u2192gold"
+  },
+  {
+   "id": "A22",
+   "name": "Visual Effects Artist",
+   "department": "Editing",
+   "location": "VFX Laboratory",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A23",
+   "name": "Voiceover Director",
+   "department": "Audio",
+   "location": "Voice Studio",
+   "phase2_priority": true,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A24",
+   "name": "Music Supervisor",
+   "department": "Audio",
+   "location": "Music Hall",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A25",
+   "name": "Sound Design Engineer",
+   "department": "Audio",
+   "location": "Audio Laboratory",
+   "phase2_priority": true,
+   "status": "deterministic",
+   "implemented_by": "mp.audio + loudnorm",
+   "notes": "synth bed, whooshes, impacts, -14 LUFS, limiter"
+  },
+  {
+   "id": "A26",
+   "name": "Technical QA Inspector",
+   "department": "Quality Control",
+   "location": "Inspection Tower",
+   "phase2_priority": true,
+   "status": "deterministic",
+   "implemented_by": "mp.qa",
+   "notes": "13 measured checks"
+  },
+  {
+   "id": "A27",
+   "name": "Creative Critic",
+   "department": "Quality Control",
+   "location": "Review Theater",
+   "phase2_priority": true,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A28",
+   "name": "Brand Guardian",
+   "department": "Quality Control",
+   "location": "Brand Archives",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A29",
+   "name": "Distribution Specialist",
+   "department": "Distribution",
+   "location": "Distribution Center",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A30",
+   "name": "Performance Analyst",
+   "department": "Distribution",
+   "location": "Performance Intelligence Tower",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A31",
+   "name": "Social Intelligence Director",
+   "department": "Social Intelligence",
+   "location": "Social Intelligence Headquarters",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A32",
+   "name": "Instagram Reels Scout",
+   "department": "Social Intelligence",
+   "location": "Instagram Observatory",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A33",
+   "name": "YouTube Shorts Scout",
+   "department": "Social Intelligence",
+   "location": "YouTube Observatory",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A34",
+   "name": "Content Reverse Engineer",
+   "department": "Social Intelligence",
+   "location": "Content Analysis Laboratory",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A35",
+   "name": "Trend Detection Analyst",
+   "department": "Social Intelligence",
+   "location": "Trend Intelligence Tower",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A36",
+   "name": "Viral Mechanics Analyst",
+   "department": "Social Intelligence",
+   "location": "Retention Research Center",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A37",
+   "name": "Competitor and Creator Intelligence Agent",
+   "department": "Social Intelligence",
+   "location": "Creator Intelligence Archives",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A38",
+   "name": "Content Opportunity Strategist",
+   "department": "Social Intelligence",
+   "location": "Opportunity Center",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A39",
+   "name": "Experimentation and A/B Testing Agent",
+   "department": "Social Intelligence",
+   "location": "Experimentation Laboratory",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A40",
+   "name": "Daily Content Planner",
+   "department": "Social Intelligence",
+   "location": "Editorial Planning Center",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A41",
+   "name": "Reference Fidelity Specialist",
+   "department": "Creative",
+   "location": "Creative DNA Archives",
+   "phase2_priority": false,
+   "status": "manual (Claude session)",
+   "implemented_by": "docs/02 + brain/creative_dna",
+   "notes": "reference analysis + DNA v1.0 written this session"
+  },
+  {
+   "id": "A42",
+   "name": "Creative Evolution Architect",
+   "department": "Creative",
+   "location": "Creative Evolution Laboratory",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A43",
+   "name": "Audio Intelligence Analyst",
+   "department": "Audio",
+   "location": "Acoustic Intelligence Center",
+   "phase2_priority": false,
+   "status": "deterministic (partial)",
+   "implemented_by": "analysis scripts",
+   "notes": "loudness, spectrum, tempo estimate; no listening/transcription"
+  },
+  {
+   "id": "A44",
+   "name": "Originality Inspector",
+   "department": "Quality Control",
+   "location": "Originality and Rights Center",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  },
+  {
+   "id": "A45",
+   "name": "Creative Performance Scientist",
+   "department": "Social Intelligence",
+   "location": "Performance Research Laboratory",
+   "phase2_priority": false,
+   "status": "planned",
+   "implemented_by": null,
+   "notes": null
+  }
+ ]
+}

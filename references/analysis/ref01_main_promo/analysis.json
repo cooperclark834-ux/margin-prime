@@ -1,0 +1,241 @@
+{
+ "scenes": [
+  {
+   "t": 3.0,
+   "score": 9.8
+  },
+  {
+   "t": 6.7,
+   "score": 22.0
+  },
+  {
+   "t": 11.167,
+   "score": 16.9
+  },
+  {
+   "t": 11.3,
+   "score": 11.6
+  },
+  {
+   "t": 12.0,
+   "score": 16.8
+  },
+  {
+   "t": 12.133,
+   "score": 16.1
+  },
+  {
+   "t": 12.233,
+   "score": 12.4
+  },
+  {
+   "t": 14.2,
+   "score": 20.5
+  },
+  {
+   "t": 14.333,
+   "score": 22.0
+  },
+  {
+   "t": 15.933,
+   "score": 9.9
+  },
+  {
+   "t": 24.5,
+   "score": 11.2
+  },
+  {
+   "t": 27.4,
+   "score": 14.8
+  },
+  {
+   "t": 31.6,
+   "score": 16.2
+  },
+  {
+   "t": 35.1,
+   "score": 18.5
+  },
+  {
+   "t": 35.9,
+   "score": 10.9
+  },
+  {
+   "t": 40.0,
+   "score": 21.4
+  },
+  {
+   "t": 41.5,
+   "score": 19.2
+  },
+  {
+   "t": 42.133,
+   "score": 13.7
+  },
+  {
+   "t": 42.233,
+   "score": 12.7
+  },
+  {
+   "t": 44.6,
+   "score": 12.2
+  },
+  {
+   "t": 45.5,
+   "score": 11.9
+  },
+  {
+   "t": 46.4,
+   "score": 22.5
+  },
+  {
+   "t": 47.3,
+   "score": 29.1
+  },
+  {
+   "t": 48.8,
+   "score": 20.8
+  },
+  {
+   "t": 50.633,
+   "score": 8.2
+  }
+ ],
+ "loudness": {
+  "integrated_lufs": -13.4,
+  "lra_lu": 2.2,
+  "true_peak_dbfs": -0.6
+ },
+ "silences": [
+  {
+   "start": 55.7645,
+   "end": 56.2133
+  }
+ ],
+ "picture": {
+  "samples": 112,
+  "luma_avg": 123.6,
+  "sat_avg": 15.3,
+  "luma_series": [
+   135,
+   134,
+   136,
+   144,
+   146,
+   141,
+   126,
+   129,
+   128,
+   125,
+   122,
+   127,
+   125,
+   106,
+   117,
+   122,
+   121,
+   119,
+   119,
+   113,
+   115,
+   98,
+   139,
+   97,
+   129,
+   126,
+   129,
+   129,
+   178,
+   108,
+   95,
+   97,
+   93,
+   98,
+   101,
+   103,
+   108,
+   111,
+   114,
+   118,
+   123,
+   125,
+   136,
+   134,
+   135,
+   136,
+   138,
+   141,
+   145,
+   142,
+   140,
+   147,
+   150,
+   147,
+   147,
+   128,
+   156,
+   165,
+   165,
+   169,
+   169,
+   167,
+   164,
+   163,
+   164,
+   161,
+   162,
+   162,
+   164,
+   168,
+   125,
+   126,
+   130,
+   131,
+   131,
+   132,
+   133,
+   137,
+   159,
+   173,
+   128,
+   129,
+   129,
+   99,
+   102,
+   118,
+   104,
+   106,
+   106,
+   69,
+   68,
+   91,
+   91,
+   109,
+   105,
+   129,
+   129,
+   127,
+   115,
+   115,
+   96,
+   101,
+   110,
+   74,
+   70,
+   70,
+   72,
+   73,
+   74,
+   74,
+   76,
+   77
+  ]
+ },
+ "contact_sheets": [
+  "/home/claude/margin-prime/references/analysis/ref01_main_promo/sheets/sheet_01.png",
+  "/home/claude/margin-prime/references/analysis/ref01_main_promo/sheets/sheet_02.png",
+  "/home/claude/margin-prime/references/analysis/ref01_main_promo/sheets/sheet_03.png",
+  "/home/claude/margin-prime/references/analysis/ref01_main_promo/sheets/sheet_04.png",
+  "/home/claude/margin-prime/references/analysis/ref01_main_promo/sheets/sheet_05.png"
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "file": "productions/test_001/test_001.mp4",
+ "passed": true,
+ "checks": [
+  {
+   "check": "resolution",
+   "pass": true,
+   "value": "1080x1920",
+   "expected": "1080x1920"
+  },
+  {
+   "check": "video codec",
+   "pass": true,
+   "value": "h264",
+   "expected": "h264"
+  },
+  {
+   "check": "pixel format",
+   "pass": true,
+   "value": "yuv420p",
+   "expected": "yuv420p"
+  },
+  {
+   "check": "frame rate",
+   "pass": true,
+   "value": "30/1",
+   "expected": "30/1"
+  },
+  {
+   "check": "audio present",
+   "pass": true,
+   "value": "aac",
+   "expected": "aac"
+  },
+  {
+   "check": "A/V duration match",
+   "pass": true,
+   "value": 0.033,
+   "expected": "|diff| < 0.1 s"
+  },
+  {
+   "check": "integrated loudness",
+   "pass": true,
+   "value": -13.8,
+   "expected": "-14 \u00b11 LUFS"
+  },
+  {
+   "check": "true peak",
+   "pass": true,
+   "value": -1.3,
+   "expected": "<= -1.0 dBTP"
+  },
+  {
+   "check": "no unintended black frames",
+   "pass": true,
+   "value": [],
+   "expected": "none >= 0.25 s"
+  },
+  {
+   "check": "decodes without errors",
+   "pass": true,
+   "value": "clean",
+   "expected": "clean decode"
+  },
+  {
+   "check": "source untouched: ref01_main_promo",
+   "pass": true,
+   "value": "sha256 match",
+   "expected": "unchanged"
+  },
+  {
+   "check": "source untouched: ref02_naval",
+   "pass": true,
+   "value": "sha256 match",
+   "expected": "unchanged"
+  },
+  {
+   "check": "source untouched: ref03_town",
+   "pass": true,
+   "value": "sha256 match",
+   "expected": "unchanged"
+  }
+ ]
+}

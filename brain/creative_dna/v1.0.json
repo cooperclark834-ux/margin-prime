@@ -1,0 +1,56 @@
+{
+ "profile": "Creative DNA",
+ "version": "1.0",
+ "status": "original_baseline",
+ "immutable": true,
+ "user_approval": "pending",
+ "created": "2026-12-13",
+ "source_report": "docs/02_reference_video_analysis.md",
+ "references": {
+  "ref01_main_promo": {"file": "Margin Hold - main promo.mp4", "sha256": "51ee5c9c045c1b28e3dfdfa856d2368af0d61e687dc5d7294af0c74ebf7df817", "duration_s": 56.2, "designations": ["overall", "storytelling", "editing"]},
+  "ref02_naval": {"file": "Margin Hold - naval.mp4", "duration_s": 50.1, "designations": ["cinematic", "hook"]},
+  "ref03_town": {"file": "Margin Hold - town.mp4", "duration_s": 50.9, "designations": ["storytelling", "narration"]}
+ },
+ "inspection_limits": "Frames at 1 fps (all), caption band at 10 fps (one window), automated cut/loudness/spectrum analysis. Audio was NOT listened to and no transcription engine was available: narration wording is taken from burned-in captions; voice timbre, accent and delivery are unassessed.",
+ "format": {"aspect": "9:16", "resolution": "1080x1920", "fps": 30, "duration_range_s": [45, 60], "confidence": "high",
+   "evidence": "all three refs 50.1-56.2 s; directive also asks for 35 s cuts, so 25-35 s is an allowed short variant"},
+ "opening_hook": {
+   "default": "Same branded opener every time: 2-3 s aerial push-in on the product world + spoken identity line ('This is <product>.')",
+   "text_layer": "Either a large gold serif product title fading in over the first ~1.5 s (ref01 0.0-1.5) or a top headline pill for ~6.5 s stating the value proposition (ref02/ref03 0.0-6.5)",
+   "confidence": "high"},
+ "narration": {
+   "style": "Second person ('you', 'your agents'), short declarative fragments, concrete verbs, a little wit; explains the real mechanism (work -> boss -> shatter -> report)",
+   "pace_wpm_estimate": [150, 180], "pace_source": "caption chunk timing, not audio",
+   "voice": "UNKNOWN - not assessed (no audio listening / transcription available)",
+   "confidence": "medium for wording/structure, none for voice"},
+ "captions": {
+   "font": "heavy geometric sans, ALL CAPS (implementation: Inter Black 92 px @1080w)",
+   "colors": {"spoken": "#FDCD54", "unspoken": "#FFFFFF", "outline": "#000000 ~7-8 px", "shadow": "soft black"},
+   "animation": "chunk appears with all words white; each word turns gold as spoken (progressive karaoke); implementation adds a 90 ms pop",
+   "words_per_chunk": [1, 4], "chunk_duration_s": [0.6, 1.1],
+   "placement": "single line, centred, y ~ 72-75% of frame height (1340-1460 px of 1920)",
+   "evidence": "ref01 3.3-4.4 s 10 fps strip; pixel sample #FDCD54", "confidence": "high"},
+ "graphics": {
+   "headline_pill": "black rounded box, thin gold border (#C9A24A), cream (#FFF6E0) bold sans, top ~11-21% of frame (ref02/ref03 0-6.5 s)",
+   "live_badge": "'● LIVE GAMEPLAY' black pill, red dot, white caps, top-left, shown only on real gameplay footage",
+   "end_card": "background darkened ~40% and desaturated ~50%, gold-gradient bold serif product name on two lines, two white sans lines: tagline + CTA",
+   "confidence": "high"},
+ "editing_rhythm": {
+   "variants": {
+     "overview": {"ref": "ref01_main_promo", "avg_shot_s": 2.2},
+     "cinematic": {"ref": "ref02_naval", "avg_shot_s": 3.6, "note": "longer holds, suspense build ('wait for it') then release"},
+     "explainer": {"ref": "ref03_town", "avg_shot_s": 3.0, "note": "long holds while the mechanism is explained"}},
+   "default_variant": "overview", "confidence": "medium (scdet may under-count dissolves)"},
+ "transitions": {"default": "hard cut", "accents": ["white flash on impacts (ref01 ~14 s)", "short dissolve into a new idea (ref01 ~9 s)", "soft dissolve into end card"], "confidence": "medium"},
+ "camera": {"moves": ["slow push-in", "orbit around hero object", "first-person helm POV", "low angle sailing", "aerial establishing"], "confidence": "high"},
+ "color": {"body": "bright high-key daylight, saturated teal water, warm fire accents, mild bloom; no heavy grade (avg luma ~125/255, sat ~15-19)", "end_card": "luma ~75-85, sat ~7-8", "confidence": "high"},
+ "sound": {
+   "loudness_lufs": -14, "measured_refs_lufs": [-13.4, -13.9, -13.8], "lra_lu": [1.6, 2.2],
+   "mix": "continuous music bed under continuous narration, very flat dynamics, no silences until the final fade",
+   "music": "genre not identified; tempo estimates 110-157 BPM, low confidence; sustained tonal bed",
+   "sfx": "not separable from the mix by available analysis", "confidence": "medium for loudness, low for music character"},
+ "story_structure": ["branded opener + identity line", "the world and its agents", "work as spectacle (task -> boss -> shatter)", "shared intelligence (one brain)", "cinematic payoff (naval combat)", "return home / loop", "end card: name + tagline + CTA"],
+ "ending": {"cta": "Download the build", "tagline": "Your agents work. You sail.", "duration_s": [3, 5.5], "confidence": "high"},
+ "brand_rules": ["Label gameplay as gameplay (LIVE GAMEPLAY badge)", "Only claim agent work that is real", "Product name visible at start and end"],
+ "incidental_not_preferences": ["duplicated caption chunks across cuts (ref01 27-29 s, ref02 28-29 s)", "exact 50-56 s length", "softness from capture/compression"]
+}

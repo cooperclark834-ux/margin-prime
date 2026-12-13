@@ -1,0 +1,137 @@
+{
+ "id": "test_001",
+ "duration": 26.867,
+ "clip_starts": {
+  "c01": 0.0,
+  "c02": 1.166667,
+  "c03": 3.766667,
+  "c04": 5.166667,
+  "c05": 6.833334,
+  "c06": 8.233334,
+  "c07": 11.233334,
+  "c08": 13.733334,
+  "c09": 15.733334,
+  "c10": 18.333334,
+  "c11": 20.333334,
+  "c12": 22.333334
+ },
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 1.1,
+   "text": "I gave my AI agents"
+  },
+  {
+   "start": 1.166667,
+   "end": 2.166667,
+   "text": "a whole town."
+  },
+  {
+   "start": 2.166667,
+   "end": 2.916667,
+   "text": "Every agent"
+  },
+  {
+   "start": 2.916667,
+   "end": 3.7166669999999997,
+   "text": "has a name and a job."
+  },
+  {
+   "start": 3.766667,
+   "end": 5.166667,
+   "text": "Give them a task,"
+  },
+  {
+   "start": 5.166667,
+   "end": 7.016667,
+   "text": "it becomes a boss."
+  },
+  {
+   "start": 6.933333999999999,
+   "end": 7.733334,
+   "text": "Finish the work,"
+  },
+  {
+   "start": 7.733334,
+   "end": 8.483334,
+   "text": "it shatters."
+  },
+  {
+   "start": 8.383334,
+   "end": 9.233334,
+   "text": "They all share"
+  },
+  {
+   "start": 9.233334,
+   "end": 9.933333999999999,
+   "text": "one brain."
+  },
+  {
+   "start": 9.933333999999999,
+   "end": 10.633334,
+   "text": "What one learns,"
+  },
+  {
+   "start": 10.633334,
+   "end": 11.233334,
+   "text": "they all know."
+  },
+  {
+   "start": 11.233334,
+   "end": 12.433333999999999,
+   "text": "And while they work,"
+  },
+  {
+   "start": 12.433333999999999,
+   "end": 13.733334,
+   "text": "you take the helm."
+  },
+  {
+   "start": 13.733334,
+   "end": 15.683333999999999,
+   "text": "Trade broadsides."
+  },
+  {
+   "start": 15.733334,
+   "end": 17.033334,
+   "text": "Chase them down,"
+  },
+  {
+   "start": 17.033334,
+   "end": 18.333334,
+   "text": "run out the guns."
+  },
+  {
+   "start": 18.333334,
+   "end": 20.333334,
+   "text": "Fleet battles."
+  },
+  {
+   "start": 20.333334,
+   "end": 21.533334,
+   "text": "Then sail home"
+  },
+  {
+   "start": 21.533334,
+   "end": 22.733334,
+   "text": "to Hold Harbour."
+  }
+ ],
+ "overlays": [
+  {
+   "png": "productions/test_001/work/ov_0.png",
+   "start": 0.0,
+   "end": 3.766667
+  },
+  {
+   "png": "productions/test_001/work/ov_1.png",
+   "start": 3.766667,
+   "end": 22.333334
+  },
+  {
+   "png": "productions/test_001/work/ov_2.png",
+   "start": 22.833334,
+   "end": 26.866667
+  }
+ ]
+}

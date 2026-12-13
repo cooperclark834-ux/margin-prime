@@ -1,0 +1,494 @@
+{
+ "id": "test_001",
+ "title": "Margin Prime test 001: reference re-edit",
+ "mode": "reference_fidelity",
+ "creative_dna": "1.0",
+ "format": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "platform": "instagram_reels"
+ },
+ "clips": [
+  {
+   "id": "c01",
+   "asset": "ref01_main_promo",
+   "in": 2.45,
+   "out": 3.0,
+   "reframe": [
+    220,
+    165,
+    640,
+    1138
+   ],
+   "push": 0.07,
+   "note": "island aerial push-in at half speed (hook); starts at 2.45 s because the reference's own title is burned in until ~2.4 s",
+   "speed": 0.5
+  },
+  {
+   "id": "c02",
+   "asset": "ref01_main_promo",
+   "in": 3.05,
+   "out": 5.6,
+   "reframe": [
+    220,
+    165,
+    640,
+    1138
+   ],
+   "push": 0.04,
+   "note": "town square, agent name tags"
+  },
+  {
+   "id": "c03",
+   "asset": "ref01_main_promo",
+   "in": 9.7,
+   "out": 11.1,
+   "reframe": [
+    220,
+    165,
+    640,
+    1138
+   ],
+   "push": 0.04,
+   "note": "task boss appears"
+  },
+  {
+   "id": "c04",
+   "asset": "ref01_main_promo",
+   "in": 12.3,
+   "out": 14.15,
+   "reframe": [
+    220,
+    165,
+    640,
+    1138
+   ],
+   "push": 0.06,
+   "note": "boss charges up"
+  },
+  {
+   "id": "c05",
+   "asset": "ref01_main_promo",
+   "in": 14.25,
+   "out": 15.9,
+   "reframe": [
+    220,
+    165,
+    640,
+    1138
+   ],
+   "push": 0.04,
+   "transition_in": {
+    "type": "flash",
+    "duration": 0.2
+   },
+   "note": "boss shatters"
+  },
+  {
+   "id": "c06",
+   "asset": "ref01_main_promo",
+   "in": 16.0,
+   "out": 19.0,
+   "reframe": [
+    220,
+    165,
+    640,
+    1138
+   ],
+   "push": 0.04,
+   "transition_in": {
+    "type": "dissolve",
+    "duration": 0.3
+   },
+   "note": "shared brain orb"
+  },
+  {
+   "id": "c07",
+   "asset": "ref02_naval",
+   "in": 23.0,
+   "out": 25.5,
+   "reframe": [
+    220,
+    165,
+    640,
+    1138
+   ],
+   "push": 0.04,
+   "note": "broadside (music drop)"
+  },
+  {
+   "id": "c08",
+   "asset": "ref01_main_promo",
+   "in": 27.45,
+   "out": 29.4,
+   "reframe": [
+    220,
+    165,
+    640,
+    1138
+   ],
+   "push": 0.04,
+   "note": "close broadside"
+  },
+  {
+   "id": "c09",
+   "asset": "ref02_naval",
+   "in": 37.0,
+   "out": 39.6,
+   "reframe": [
+    220,
+    165,
+    640,
+    1138
+   ],
+   "push": 0.04,
+   "note": "sail POV"
+  },
+  {
+   "id": "c10",
+   "asset": "ref01_main_promo",
+   "in": 36.0,
+   "out": 38.0,
+   "reframe": [
+    220,
+    165,
+    640,
+    1138
+   ],
+   "push": 0.04,
+   "note": "fleet battle"
+  },
+  {
+   "id": "c11",
+   "asset": "ref03_town",
+   "in": 37.0,
+   "out": 39.4,
+   "reframe": [
+    220,
+    165,
+    640,
+    1138
+   ],
+   "push": 0.04,
+   "note": "harbour"
+  },
+  {
+   "id": "c12",
+   "asset": "ref03_town",
+   "in": 47.0,
+   "out": 47.95,
+   "reframe": [
+    220,
+    165,
+    640,
+    1138
+   ],
+   "push": 0.0,
+   "speed": 0.5,
+   "freeze_tail": 2.6,
+   "transition_in": {
+    "type": "dissolve",
+    "duration": 0.4
+   },
+   "grade": {
+    "exposure": 0.58,
+    "saturation": 0.6,
+    "contrast": 1.02
+   },
+   "note": "end card plate: slow-mo + freeze + darken"
+  }
+ ],
+ "captions": [
+  {
+   "start": {
+    "clip": "c01",
+    "offset": 0
+   },
+   "end": {
+    "clip": "c01",
+    "offset": 1.1
+   },
+   "text": "I gave my AI agents"
+  },
+  {
+   "start": {
+    "clip": "c02",
+    "offset": 0
+   },
+   "end": {
+    "clip": "c02",
+    "offset": 1.0
+   },
+   "text": "a whole town."
+  },
+  {
+   "start": {
+    "clip": "c02",
+    "offset": 1.0
+   },
+   "end": {
+    "clip": "c02",
+    "offset": 1.75
+   },
+   "text": "Every agent"
+  },
+  {
+   "start": {
+    "clip": "c02",
+    "offset": 1.75
+   },
+   "end": {
+    "clip": "c02",
+    "offset": 2.55
+   },
+   "text": "has a name and a job."
+  },
+  {
+   "start": {
+    "clip": "c03",
+    "offset": 0
+   },
+   "end": {
+    "clip": "c03",
+    "offset": 1.4
+   },
+   "text": "Give them a task,"
+  },
+  {
+   "start": {
+    "clip": "c04",
+    "offset": 0
+   },
+   "end": {
+    "clip": "c04",
+    "offset": 1.85
+   },
+   "text": "it becomes a boss."
+  },
+  {
+   "start": {
+    "clip": "c05",
+    "offset": 0.1
+   },
+   "end": {
+    "clip": "c05",
+    "offset": 0.9
+   },
+   "text": "Finish the work,"
+  },
+  {
+   "start": {
+    "clip": "c05",
+    "offset": 0.9
+   },
+   "end": {
+    "clip": "c05",
+    "offset": 1.65
+   },
+   "text": "it shatters."
+  },
+  {
+   "start": {
+    "clip": "c06",
+    "offset": 0.15
+   },
+   "end": {
+    "clip": "c06",
+    "offset": 1.0
+   },
+   "text": "They all share"
+  },
+  {
+   "start": {
+    "clip": "c06",
+    "offset": 1.0
+   },
+   "end": {
+    "clip": "c06",
+    "offset": 1.7
+   },
+   "text": "one brain."
+  },
+  {
+   "start": {
+    "clip": "c06",
+    "offset": 1.7
+   },
+   "end": {
+    "clip": "c06",
+    "offset": 2.4
+   },
+   "text": "What one learns,"
+  },
+  {
+   "start": {
+    "clip": "c06",
+    "offset": 2.4
+   },
+   "end": {
+    "clip": "c06",
+    "offset": 3.0
+   },
+   "text": "they all know."
+  },
+  {
+   "start": {
+    "clip": "c07",
+    "offset": 0
+   },
+   "end": {
+    "clip": "c07",
+    "offset": 1.2
+   },
+   "text": "And while they work,"
+  },
+  {
+   "start": {
+    "clip": "c07",
+    "offset": 1.2
+   },
+   "end": {
+    "clip": "c07",
+    "offset": 2.5
+   },
+   "text": "you take the helm."
+  },
+  {
+   "start": {
+    "clip": "c08",
+    "offset": 0
+   },
+   "end": {
+    "clip": "c08",
+    "offset": 1.95
+   },
+   "text": "Trade broadsides."
+  },
+  {
+   "start": {
+    "clip": "c09",
+    "offset": 0
+   },
+   "end": {
+    "clip": "c09",
+    "offset": 1.3
+   },
+   "text": "Chase them down,"
+  },
+  {
+   "start": {
+    "clip": "c09",
+    "offset": 1.3
+   },
+   "end": {
+    "clip": "c09",
+    "offset": 2.6
+   },
+   "text": "run out the guns."
+  },
+  {
+   "start": {
+    "clip": "c10",
+    "offset": 0
+   },
+   "end": {
+    "clip": "c10",
+    "offset": 2.0
+   },
+   "text": "Fleet battles."
+  },
+  {
+   "start": {
+    "clip": "c11",
+    "offset": 0
+   },
+   "end": {
+    "clip": "c11",
+    "offset": 1.2
+   },
+   "text": "Then sail home"
+  },
+  {
+   "start": {
+    "clip": "c11",
+    "offset": 1.2
+   },
+   "end": {
+    "clip": "c11",
+    "offset": 2.4
+   },
+   "text": "to Hold Harbour."
+  }
+ ],
+ "overlays": [
+  {
+   "type": "headline_pill",
+   "text": "Margin Hold: AI agents with a town of their own",
+   "start": 0,
+   "end": {
+    "clip": "c03",
+    "offset": 0
+   }
+  },
+  {
+   "type": "live_badge",
+   "start": {
+    "clip": "c03",
+    "offset": 0
+   },
+   "end": {
+    "clip": "c12",
+    "offset": 0
+   }
+  },
+  {
+   "type": "title_card",
+   "title": [
+    "MARGIN",
+    "HOLD"
+   ],
+   "sub": [
+    "Your agents work. You sail.",
+    "Download the build"
+   ],
+   "start": {
+    "clip": "c12",
+    "offset": 0.5
+   },
+   "end": "end",
+   "fade": 0.5
+  }
+ ],
+ "audio": {
+  "source": "synth_bed_v0",
+  "bpm": 128,
+  "drop_at": {
+   "clip": "c07",
+   "offset": 0
+  },
+  "end_hit_at": {
+   "clip": "c12",
+   "offset": 0.45
+  },
+  "whooshes": [
+   {
+    "clip": "c05",
+    "offset": 0
+   },
+   {
+    "clip": "c06",
+    "offset": 0
+   },
+   {
+    "clip": "c09",
+    "offset": 0
+   },
+   {
+    "clip": "c11",
+    "offset": 0
+   }
+  ],
+  "target_lufs": -14
+ }
+}

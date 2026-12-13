@@ -1,0 +1,140 @@
+{
+ "version": "0.1",
+ "generated": "2026-12-13",
+ "tools": [
+  {
+   "name": "ffmpeg",
+   "version": "6.1.1",
+   "available": true,
+   "installed": true,
+   "purpose": "decode/encode, trim, reframe, transitions, captions (libass), loudness, analysis filters",
+   "credentials": null,
+   "agents": [
+    "A10",
+    "A11",
+    "A13",
+    "A16",
+    "A17",
+    "A18",
+    "A19",
+    "A21",
+    "A25",
+    "A26"
+   ],
+   "cost": "free",
+   "limits": "CPU only here (no GPU encode)",
+   "execution_history": {
+    "runs": 80,
+    "failures": 2,
+    "seconds": 643.2
+   }
+  },
+  {
+   "name": "ffprobe",
+   "version": "6.1.1",
+   "available": true,
+   "installed": true,
+   "purpose": "metadata, QA",
+   "credentials": null,
+   "agents": [
+    "A10",
+    "A26"
+   ],
+   "cost": "free",
+   "execution_history": {
+    "runs": 92,
+    "failures": 0,
+    "seconds": 5.9
+   }
+  },
+  {
+   "name": "python3 + numpy + Pillow",
+   "version": "3.13",
+   "available": true,
+   "installed": true,
+   "purpose": "orchestration, synth audio, graphics",
+   "credentials": null,
+   "cost": "free"
+  },
+  {
+   "name": "sqlite3 (python)",
+   "available": true,
+   "installed": true,
+   "purpose": "jobs/tasks/events/tool_runs store",
+   "cost": "free"
+  },
+  {
+   "name": "Inter / Liberation Serif fonts",
+   "available": true,
+   "installed": true,
+   "purpose": "captions, UI, end titles",
+   "cost": "free (OFL)"
+  },
+  {
+   "name": "Whisper / whisper.cpp",
+   "available": false,
+   "installed": false,
+   "purpose": "transcription, word timestamps",
+   "recommendation": "install whisper.cpp on the Mac",
+   "cost": "free"
+  },
+  {
+   "name": "PySceneDetect / OpenCV",
+   "available": false,
+   "installed": false,
+   "purpose": "better scene detection, vision",
+   "recommendation": "optional; ffmpeg scdet covers v0",
+   "cost": "free"
+  },
+  {
+   "name": "librosa",
+   "available": false,
+   "installed": false,
+   "purpose": "beat tracking for cut-to-beat",
+   "recommendation": "install when licensed music arrives",
+   "cost": "free"
+  },
+  {
+   "name": "TTS (ElevenLabs or similar)",
+   "available": false,
+   "installed": false,
+   "purpose": "narration",
+   "credentials": "API key",
+   "cost": "paid; needs approval"
+  },
+  {
+   "name": "YouTube Data API v3",
+   "available": false,
+   "installed": false,
+   "purpose": "Shorts research",
+   "credentials": "Google Cloud API key",
+   "cost": "free quota 10k units/day"
+  },
+  {
+   "name": "Instagram Graph API",
+   "available": false,
+   "installed": false,
+   "purpose": "Reels research / own analytics",
+   "credentials": "Meta app + Business/Creator account",
+   "cost": "free, restricted"
+  },
+  {
+   "name": "Blender (via MCP on Coop's Mac)",
+   "available": true,
+   "installed": true,
+   "purpose": "city asset modelling",
+   "credentials": null,
+   "agents": [],
+   "cost": "free",
+   "limits": "only reachable while the desktop app is open"
+  },
+  {
+   "name": "Claude (this session)",
+   "available": true,
+   "installed": true,
+   "purpose": "creative writing, analysis, planning",
+   "credentials": "account",
+   "cost": "plan usage"
+  }
+ ]
+}
