@@ -286,7 +286,11 @@ const beam=add(C(2.4,3,4,32,1,true),new THREE.MeshBasicMaterial({color:0x6a4dff,
 // If the file is missing or fails to load, the procedural city above stays as the fallback.
 let worldSrc='procedural';
 try{
-  const gltf=await new GLTFLoader().loadAsync('./margin_prime_city.glb');
+  // Published artifact: the model is an uploaded asset. Local copy / repo: the file next to this page.
+  const GLB_URLS=location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?['./margin_prime_city.glb']:['/_blob/06fc55843470c226a17fee2aaa2c929a','./margin_prime_city.glb'];
+  let gltf=null,lastErr=null;
+  for(const u of GLB_URLS){try{gltf=await new GLTFLoader().loadAsync(u);break}catch(e){lastErr=e}}
+  if(!gltf)throw lastErr;
   gltf.scene.updateMatrixWorld(true);
   const byLabel=Object.fromEntries(DIST.map(d=>[d.label==='MARGIN PRIME'?'HQ':d.label,d]));
   const buckets=new Map(); // key -> {d, mat, geos[]}
