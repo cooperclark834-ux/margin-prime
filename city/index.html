@@ -59,6 +59,7 @@ canvas{display:block;width:100%;height:100%}
   <div class="logo"><b>M</b>Margin Prime</div>
   <div class="stat hide-sm"><span class="dot" style="background:#8ef0b0"></span>Last job <strong>test_001</strong> rendered, QA <strong id="qa"></strong></div>
   <div class="stat hide-sm">Tool runs logged <strong id="tr"></strong></div>
+  <div class="stat hide-sm">City model <strong id="src">loading</strong></div>
   <div class="grow"></div>
   <button id="replay">Replay test_001</button>
   <button id="bloom" class="on hide-sm">Glow</button>
@@ -90,6 +91,8 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 {
 const D=window.MP_DATA, $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -145,6 +148,7 @@ sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-80,righ
 const pl1=new THREE.PointLight(0xffb060,60,60,1.6);pl1.position.set(0,10,4);scene.add(pl1);const pl2=new THREE.PointLight(0x9a6cff,50,90,1.4);pl2.position.set(0,14,40);scene.add(pl2);
 const rim=new THREE.DirectionalLight(0x9a7cff,1.3);rim.position.set(70,30,80);scene.add(rim);
 
+const proc0=scene.children.length;
 // ---------- materials ----------
 const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.35,...o});
 const mShell=M(0x46425a,{metalness:.55,roughness:.42}),mSlate=M(0x5f5a74,{metalness:.5}),mPave=M(0x4a4560,{roughness:.85,metalness:.1});
@@ -160,7 +164,7 @@ const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),C=(rt,rb,h,s=40)=>new THREE.Cylind
 
 // ---------- ground, canals, boundary ----------
 const ground=add(C(64,66,3,96),mPave,0,-1.5,0);
-add(new THREE.CircleGeometry(220,64),mWater,0,-2.6,0).rotation.x=-Math.PI/2;
+const sea=add(new THREE.CircleGeometry(220,64),mWater,0,-2.6,0);sea.rotation.x=-Math.PI/2;
 const canal=add(new THREE.RingGeometry(50,54.5,128),mWater,0,0.03,0);canal.rotation.x=-Math.PI/2;
 const inner=add(new THREE.RingGeometry(20.5,22.5,128),mWater,0,0.03,0);inner.rotation.x=-Math.PI/2;
 for(const r of [50,54.5,20.5,22.5]){const e=add(new THREE.TorusGeometry(r,.12,6,160),mGold,0,.12,0);e.rotation.x=Math.PI/2}
@@ -276,6 +280,39 @@ const beam=add(C(2.4,3,4,32,1,true),new THREE.MeshBasicMaterial({color:0x6a4dff,
  const post=new THREE.InstancedMesh(C(.07,.09,2.2,6),mSlate,lamps.length),head=new THREE.InstancedMesh(new THREE.SphereGeometry(.22,8,6),mWin,lamps.length);
  lamps.forEach(([x,z],i)=>{m.makeTranslation(x,1.1,z);post.setMatrixAt(i,m);m.makeTranslation(x,2.3,z);head.setMatrixAt(i,m)});scene.add(post,head);
  for(let i=0;i<10;i++){const a=i/10*Math.PI*2+.3,t=add(B(1.1,4,.5),mShell,Math.cos(a)*60,2,Math.sin(a)*60);t.rotation.y=-a+Math.PI/2;add(B(.9,.25,.52),mPurple,0,1.5,0,t)}}
+
+// ---------- Blender model: replaces the procedural scenery when it loads ----------
+// margin_prime_city.glb was modelled and exported in Blender. District buildings sit under empties named B_<LABEL>.
+// If the file is missing or fails to load, the procedural city above stays as the fallback.
+let worldSrc='procedural';
+try{
+  const gltf=await new GLTFLoader().loadAsync('./margin_prime_city.glb');
+  gltf.scene.updateMatrixWorld(true);
+  const byLabel=Object.fromEntries(DIST.map(d=>[d.label==='MARGIN PRIME'?'HQ':d.label,d]));
+  const buckets=new Map(); // key -> {d, mat, geos[]}
+  gltf.scene.traverse(o=>{if(!o.isMesh)return;
+    let n=o,d=null;while(n){const m=/^B_(.+)$/.exec(n.name||'');if(m){d=byLabel[m[1]]||null;break}n=n.parent}
+    const mats=Array.isArray(o.material)?o.material:[o.material];if(mats.length!==1)return;
+    const k=(d?d.label:'_static')+'|'+mats[0].uuid;
+    if(!buckets.has(k))buckets.set(k,{d,mat:mats[0],geos:[]});
+    buckets.get(k).geos.push(o.geometry.clone().applyMatrix4(o.matrixWorld));});
+  const world=new THREE.Group();world.name='blender_city';
+  const newPick=[];
+  for(const {d,mat,geos} of buckets.values()){
+    const g=mergeGeometries(geos,false);if(!g)throw new Error('merge failed for '+mat.name);
+    const em=mat.emissive&&mat.emissive.getHex()!==0;
+    if(em&&!mat.userData.mpTuned){mat.emissiveIntensity*=0.28;mat.userData.mpTuned=true} // Blender emission strengths are ~3.5x what this bloom pass expects
+    const m=new THREE.Mesh(g,mat);m.castShadow=!em&&mat.name!=='water';m.receiveShadow=true;world.add(m);
+    if(d)newPick.push({o:m,d});}
+  scene.add(world);
+  scene.children.slice(proc0).forEach(o=>{if(o!==sea&&o!==world&&!o.isLight)o.visible=false});
+  pick.length=0;pick.push(...newPick);
+  // status strips (lit during replay) sit in front of each Blender building
+  DIST.forEach(d=>{const w=d.ang===null?12:8,s=new THREE.Mesh(B(w,.3,.3),d.statusMat);s.position.set(d.pos[0],.7,d.pos[1]+(d.ang===null?11.3:10.4));scene.add(s)});
+  worldSrc='blender';
+}catch(e){console.warn('Blender model not loaded, using procedural city:',e)}
+document.body.dataset.world=worldSrc;
+$('#src')&&($('#src').textContent=worldSrc==='blender'?'Blender model':'procedural fallback');
 
 // ---------- agents ----------
 const agentObjs=[];const bodyGeo=new THREE.CapsuleGeometry(.42,1.1,4,10),headGeo=new THREE.SphereGeometry(.36,16,12),visorGeo=new THREE.BoxGeometry(.5,.14,.2);
